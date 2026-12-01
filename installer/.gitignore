@@ -1,0 +1,10 @@
+/artifacts/
+/obj/
+/verify/
+/wix314/
+/wix314-binaries.zip
+/wix314-*.zip.tmp
+/stub-publish*/
+*.pfx
+*.p12
+*.key
