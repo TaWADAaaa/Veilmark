@@ -1,0 +1,334 @@
+[
+  {
+    "path": ".gitattributes",
+    "sha256": "ead8020a6a68c483d1cc9f2457dec8a7f648f79759ff30cf9573352347b6b9fb"
+  },
+  {
+    "path": ".github/workflows/.gitkeep",
+    "sha256": "d6a1424551a89545f6b5d51c5fb846d3965f86e4604619a3e6d3a76e40a25b16"
+  },
+  {
+    "path": ".github/workflows/build.yml",
+    "sha256": "e3c182d7eaa52b863002a06763d4d032fd7f750a091ff007113193da2fd7f393"
+  },
+  {
+    "path": ".gitignore",
+    "sha256": "2e5a3d885c9480fe14e13a9c0dcb6328ee22c91bef2699c3034c778b5681c373"
+  },
+  {
+    "path": "LICENSE",
+    "sha256": "758f317646c2adee9e238b50a5da8e0b1bd93dd72d74a5c6720c29d2b6348776"
+  },
+  {
+    "path": "PRIVACY.md",
+    "sha256": "4e524cfbb3d8ffe3a39d7fee62357dbc7090f753c0e66a85c5755d63e59a281a"
+  },
+  {
+    "path": "README.md",
+    "sha256": "2884ac5f71328af04d901a2b5bf852cfa502f69e0c8b5ffe42664ff51828a24a"
+  },
+  {
+    "path": "SECURITY.md",
+    "sha256": "ffb7a4f2b0852f2d0db6ea063cc60fca8c95fe3c759f5b79cb73cb83ca527244"
+  },
+  {
+    "path": "SIGNING.md",
+    "sha256": "da7079cb8ace7c207d1a8156a3c2ce063715141dd49bee0eddf9a0d718ba8108"
+  },
+  {
+    "path": "assets/.gitkeep",
+    "sha256": "d6a1424551a89545f6b5d51c5fb846d3965f86e4604619a3e6d3a76e40a25b16"
+  },
+  {
+    "path": "assets/Veilmark.ico",
+    "sha256": "0d8822f28b7e21f0072c6cde1e1c71368eafc13c2723e7809b73bbab4a6d7f66"
+  },
+  {
+    "path": "desktop/.gitkeep",
+    "sha256": "d6a1424551a89545f6b5d51c5fb846d3965f86e4604619a3e6d3a76e40a25b16"
+  },
+  {
+    "path": "desktop/DesktopForm.cs",
+    "sha256": "9e1f3b4664e190014a8d9ba5db555998de792df352fb385be8cf46bc8a9a76a1"
+  },
+  {
+    "path": "desktop/DiskVault.cs",
+    "sha256": "4c7139ae9addee2f28adb4683f28463a26044fc7dda89e0741d44ec550a8599c"
+  },
+  {
+    "path": "desktop/Program.cs",
+    "sha256": "53fe4df4559599011c25a850743aa225b83c1c1d161c8a060d1e313a43b65acb"
+  },
+  {
+    "path": "desktop/Veilmark.csproj",
+    "sha256": "34841f506e5c989f995c4dd5cc51513977138ed95a21d9a58145aa1eabfc8aaf"
+  },
+  {
+    "path": "frontend/.gitkeep",
+    "sha256": "d6a1424551a89545f6b5d51c5fb846d3965f86e4604619a3e6d3a76e40a25b16"
+  },
+  {
+    "path": "frontend/app-v2.js",
+    "sha256": "c924bc4a8d55ae41527b4c1c95e93490caab3078e929adb77f3ec51348e2cb66"
+  },
+  {
+    "path": "frontend/bitmap.js",
+    "sha256": "1072334754b5217c1f77f4f7bf5ad0a55bb0e1f3e8d097ade40b32836029ffc2"
+  },
+  {
+    "path": "frontend/build-v2.cjs",
+    "sha256": "0b742453f68609965f3616199ffdfea44420317f72b2364da13d8ff65f6ea181"
+  },
+  {
+    "path": "frontend/container-formats.js",
+    "sha256": "15310165937ee22e82c1b60cde3b65f3d9ef63f4270595fea900a06404d91497"
+  },
+  {
+    "path": "frontend/core.js",
+    "sha256": "fad15670cb775a789d33f14cc08508e94708e01b4f312702141d0b8149d52f13"
+  },
+  {
+    "path": "frontend/desktop-disk.js",
+    "sha256": "edd0ebc8ac69ddada92635e4fa87b44957c962b59f31ea106148825d7d50f7a3"
+  },
+  {
+    "path": "frontend/detect.js",
+    "sha256": "ea9d0426c7a1f5c24b010e7036ffacf9ca38248f03f5f3f8efdbb0356af2787e"
+  },
+  {
+    "path": "frontend/eng.traineddata.gz",
+    "sha256": "45b4cb346724ac1774f1c36f42f182b887bcdb28ebe63e6fff90ac41f3fcff91"
+  },
+  {
+    "path": "frontend/extra-formats.js",
+    "sha256": "e47ae2d86aa287a423f67d1fa427f5f6adda87f92ccd58a0d59687e3b7ccd275"
+  },
+  {
+    "path": "frontend/file-identity.js",
+    "sha256": "36043b9b8432f248b6244e5a94d0dd65e62546647a1002cbf8b40bd38cbcdf4e"
+  },
+  {
+    "path": "frontend/file-inspect.js",
+    "sha256": "34d7eee25621b5a043aab75889bb3b450e3eafef64c2a7a6af22b8361925e458"
+  },
+  {
+    "path": "frontend/format-guide.js",
+    "sha256": "ef6abfb6b1667b3db7d2497b2dd907e2799dfa52585872b24f6fe1cd2ab267e1"
+  },
+  {
+    "path": "frontend/format-vendor.js",
+    "sha256": "6efb89cc5ccab4fd0cd8f8986832d83e1ce67de592dc42a46a25ae8d3d4b5ec0"
+  },
+  {
+    "path": "frontend/formats.js",
+    "sha256": "4875aa56cbe1d44f5e2d658b976fbf4d372189e8e1582af888db3b648ce70128"
+  },
+  {
+    "path": "frontend/hub.js",
+    "sha256": "0ac7126b169321cbd9b870851548acf96a242bbb912aeb50aec92a4450a68ac9"
+  },
+  {
+    "path": "frontend/job-engine.js",
+    "sha256": "e1dc80aeda1a52acaead3cb58a986811716316da8cfdd604b03e04f83539ced8"
+  },
+  {
+    "path": "frontend/large-text.js",
+    "sha256": "792645b784341d3b741ebbe6c7dce7b2d2da64d9b5f90e41954227c0c726bd96"
+  },
+  {
+    "path": "frontend/legacy-vendor.js",
+    "sha256": "21d0c97bcdaacdaca33a2d55e1249c0bd56226aa5b349890f24f4e57164f4bb4"
+  },
+  {
+    "path": "frontend/legacy.js",
+    "sha256": "38730bb959a7020e1f29bd2b808a5548feef2b19bf1599db2fb8aaf8d86beaa6"
+  },
+  {
+    "path": "frontend/multipage-image-vendor.js",
+    "sha256": "16061a1a8fdab3f0008853f7506b59afd1ca51643a114343e4f9de51c5c6d241"
+  },
+  {
+    "path": "frontend/multipage-image.js",
+    "sha256": "430d84d3766f559b710f08571a50b2cacf7606541a6099bdc04f5077ba2928dc"
+  },
+  {
+    "path": "frontend/native-pdf-fontkit.js",
+    "sha256": "752a4a322d35ef8f7b1486e6585a3a99a26f8efcd5b7e244c49ee28f30b2eef2"
+  },
+  {
+    "path": "frontend/native-pdf-vendor.js",
+    "sha256": "8623a2af4e2695d8cf7f4bb8fef943a47557388e91528c44a10e40f68ed758a3"
+  },
+  {
+    "path": "frontend/native-pdf-worker.cjs",
+    "sha256": "5daef653455211f401dc02e2fbbe67aa45af8d3ff82d5eab0d0db98407b7c5bd"
+  },
+  {
+    "path": "frontend/native-pdf.js",
+    "sha256": "0901780970c463e6699e116594b77aea09165e50d4cc06f84ece7d8ea3e8a915"
+  },
+  {
+    "path": "frontend/office.js",
+    "sha256": "643b2dc0dceb92eb3110c4df9f0e4ad7d342ccb6c641bec8f73bc2d56239233b"
+  },
+  {
+    "path": "frontend/preview-ui.js",
+    "sha256": "ff47d63d66324045196a6dac2a37a88fa4b60e281864ada3a86aac26ca865cd8"
+  },
+  {
+    "path": "frontend/repair-ui.js",
+    "sha256": "88ca99f295d2caa8841b1f78de3c29bf86d803b3743bf0935714f3dbc2d44645"
+  },
+  {
+    "path": "frontend/restore-draft.js",
+    "sha256": "24208b87b8c15e9e1fbe63f591aa02e3cc75238f43335f3895752cb80c952347"
+  },
+  {
+    "path": "frontend/review-worker.js",
+    "sha256": "0fad4a8ac27f4a412c72e82ddc5b4110b10ecb3dd2aad8963039f53155eabf50"
+  },
+  {
+    "path": "frontend/screen-v3.css",
+    "sha256": "a241ca3f5f0a6a972fce7d743fb6c6ccb93aa29172aeda3ee1c747a7bde48085"
+  },
+  {
+    "path": "frontend/screen.html",
+    "sha256": "120d2527d534e4980d8155b242c54ec5586a18609a8993ed7d99597b899f3bc3"
+  },
+  {
+    "path": "frontend/shell.html",
+    "sha256": "733dbe2a50d67925ef1d97074965c5aacd230b0c73c89d9f1a1a74e5f2879efb"
+  },
+  {
+    "path": "frontend/spa.traineddata.gz",
+    "sha256": "40be52f97b5d4eb7460073dc1f94cd546b27150333c0bf854ed7e7132db6bceb"
+  },
+  {
+    "path": "frontend/tiff-vendor.js",
+    "sha256": "393bff14adc3e2c2ff60e569d538ac9ed067faeec3358e7a1f5a9c946eee794f"
+  },
+  {
+    "path": "frontend/tiff.js",
+    "sha256": "b5b7c3a5a573db275120bfc54ce31180173cf5d7266b65494d86f3019380de15"
+  },
+  {
+    "path": "frontend/translation-formats.js",
+    "sha256": "0e0f3317bdfd33596cf54430a49f118b8a557585c254c5322dc1378818a2c9db"
+  },
+  {
+    "path": "frontend/translation-vendor.js",
+    "sha256": "c3a7faa64af0a78d1c5c1484ba4acc2712ef025a4b24c428c21b80295c308948"
+  },
+  {
+    "path": "frontend/vault.js",
+    "sha256": "c7a9859f2eb90bfdcc4fd92212250a3e0bda20078da89c4c3913e3fd3c45857a"
+  },
+  {
+    "path": "frontend/veilmark.svg",
+    "sha256": "848af0f5b547fafb6fa44eb25d2cfe14fa255fd421e1da69a2f7bfa27e05d857"
+  },
+  {
+    "path": "frontend/visual-formats.js",
+    "sha256": "10d81624699f5859f0152496ddec1b0814d05da9960d91fa3c66848090450a5d"
+  },
+  {
+    "path": "frontend/zip-range.js",
+    "sha256": "2503ad7cdcf5d58e073a4b8732c2b07a63394c0a5459897483c9bf486d69fd16"
+  },
+  {
+    "path": "global.json",
+    "sha256": "1e11a016899ad0b6fde981def6e894fb0fba53cb00a837da1514b634126eed9a"
+  },
+  {
+    "path": "installer/.gitignore",
+    "sha256": "9185a265460d6ec2b01a70492ae48d3e1737bd98ec1ae8892ee92301c749404a"
+  },
+  {
+    "path": "installer/.gitkeep",
+    "sha256": "d6a1424551a89545f6b5d51c5fb846d3965f86e4604619a3e6d3a76e40a25b16"
+  },
+  {
+    "path": "installer/Build.ps1",
+    "sha256": "3d2164b708cce672bf3dea98eb599bc1c2787a234693e5052bcd6ba8393c0933"
+  },
+  {
+    "path": "installer/Fetch-Tools.ps1",
+    "sha256": "68998b0dcc3087d32a3e80eb67bc6a8dafa0a09a133417f8e47af772d792bec7"
+  },
+  {
+    "path": "installer/Inspect.ps1",
+    "sha256": "70e163604d2ea546a85ec0f929da07b00a902201c9ec8b711a8121195ee6f1ab"
+  },
+  {
+    "path": "installer/LICENSE",
+    "sha256": "758f317646c2adee9e238b50a5da8e0b1bd93dd72d74a5c6720c29d2b6348776"
+  },
+  {
+    "path": "installer/SOURCES.md",
+    "sha256": "cc927876b63c6484e8361b924d2f430ab50e0d83fe5c5a9701d5e7b930edda6a"
+  },
+  {
+    "path": "installer/Veilmark.wxs",
+    "sha256": "d95b1956573a0e833a9bcaeacc53dab4981b808a23b9a91093f601fc56a015bc"
+  },
+  {
+    "path": "installer/Verify-Payload.ps1",
+    "sha256": "5a48cbc5536360c3369a2a0a81fbc2ed7673b4dbd304762e14de42a3f7f4c696"
+  },
+  {
+    "path": "package.json",
+    "sha256": "4766c0a630ae352bbffd6cb52903cb0dc75aa460749a297530cee8c1588691e4"
+  },
+  {
+    "path": "pnpm-lock.yaml",
+    "sha256": "fd3201b7e3232f5c428f407a9d54ed58d1b8298e75791d80e7452010032669f2"
+  },
+  {
+    "path": "pnpm-workspace.yaml",
+    "sha256": "3491d7e4cb445af95d8454c5878c452556cd86031f491a580fe815c404b7eef1"
+  },
+  {
+    "path": "tests/.gitignore",
+    "sha256": "c564b05cf7efd44f084391ac40f9f999c05cda11a6249ac30b3a1153294fbc5d"
+  },
+  {
+    "path": "tests/.gitkeep",
+    "sha256": "d6a1424551a89545f6b5d51c5fb846d3965f86e4604619a3e6d3a76e40a25b16"
+  },
+  {
+    "path": "tests/job-engine.cjs",
+    "sha256": "936ab890b9fe259154a9d10556d32143e56d11b3b520a31cb2af873702191579"
+  },
+  {
+    "path": "tests/pdf-fidelity.cjs",
+    "sha256": "91ff2fa897418a0612a90f2d9973cc86d35200db5f785774f49fc6a72a00df99"
+  },
+  {
+    "path": "third-party-licenses/.gitkeep",
+    "sha256": "d6a1424551a89545f6b5d51c5fb846d3965f86e4604619a3e6d3a76e40a25b16"
+  },
+  {
+    "path": "third-party-licenses/lucide-LICENSE",
+    "sha256": "b495047bd93a9b06913511076f504daba17d5bbeb3e0650f3bb53a4220329c57"
+  },
+  {
+    "path": "third-party-licenses/pdf-lib-LICENSE.md",
+    "sha256": "f2c9fc00fdb66eb99ac156ba52d734af66d8d309f65753ae809ad34ee2883bcb"
+  },
+  {
+    "path": "third-party-licenses/pdfjs-dist-LICENSE",
+    "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594"
+  },
+  {
+    "path": "third-party-licenses/pdfjs-dist-standard_fonts-LICENSE_LIBERATION",
+    "sha256": "93fed46019c38bbe566b479d22148e2e8a1e85ada614accb0211c37b2c61c19b"
+  },
+  {
+    "path": "third-party-licenses/tesseract.js-LICENSE.md",
+    "sha256": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1"
+  },
+  {
+    "path": "third-party-licenses/tesseract.js-core-LICENSE",
+    "sha256": "c6596eb7be8581c18be736c846fb9173b69eccf6ef94c5135893ec56bd92ba08"
+  }
+]
