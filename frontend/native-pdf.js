@@ -14,6 +14,7 @@
   const activeRangeLimit = 192 * 1024 * 1024;
   const rasterCreator = 'Veilmark PDF raster layout 1';
   const rasterBytesLimit = 96 * 1024 * 1024;
+  const textPaintOps=types=>new Set([types.showText,types.showSpacedText,types.nextLineShowText,types.nextLineSetSpacingShowText].filter(Number.isInteger));
 
   function jobDetails(info) {
     const keywords = typeof info?.Keywords === 'string' ? info.Keywords : '';
@@ -107,8 +108,11 @@
     const rectangles = [];
     const intervals = [];
     const glyphChunks = [];
+    const paintText=textPaintOps(types);
     let searchLength = 0;
-    let images = false;
+    let imageCount=0;
+    let lastImageOrder=-1;
+    let otherPaint=false;
     let complex = false;
     let possibleHidden = false;
     let state = {fill: black, stroke: black, matrix: empty, fillOpacity: 1, strokeOpacity: 1, mode: 0, lineWidth: 1};
@@ -137,7 +141,7 @@
           if (key === 'ca') state.fillOpacity = value;
           else if (key === 'CA') state.strokeOpacity = value;
         }
-      } else if (operation === types.showText || operation === types.showSpacedText) {
+      } else if (paintText.has(operation)) {
         const glyphs = args?.[0];
         if (!Array.isArray(glyphs)) continue;
         const value = cleanGlyphs(glyphs.map((glyph) => glyph?.unicode || '').join(''));
@@ -153,6 +157,7 @@
         const filled = paint === types.fill || paint === types.eoFill || paint === types.fillStroke || paint === types.eoFillStroke;
         const stroked = paint === types.stroke || paint === types.closeStroke || paint === types.fillStroke || paint === types.eoFillStroke;
         if (!filled && !stroked) continue;
+        otherPaint=true;
         const matrix = pdfjs.Util.transform(viewport.transform, state.matrix);
         const lineWidth = state.lineWidth * Math.min(Math.hypot(matrix[0], matrix[1]), Math.hypot(matrix[2], matrix[3]));
         const candidate = rectanglePath(paths?.[0], matrix, Math.min(3, lineWidth));
@@ -164,7 +169,11 @@
       } else if ([types.paintImageXObject, types.paintInlineImageXObject, types.paintImageXObjectRepeat,
         types.paintInlineImageXObjectGroup, types.paintImageMaskXObject, types.paintImageMaskXObjectGroup,
         types.paintImageMaskXObjectRepeat].includes(operation)) {
-        images = true;
+        imageCount++;
+        lastImageOrder=i;
+      } else if ([types.shadingFill,types.paintSolidColorImageMask,types.fill,types.eoFill,types.stroke,
+        types.fillStroke,types.eoFillStroke,types.closeStroke,types.closeFillStroke,types.closeEOFillStroke].includes(operation)) {
+        otherPaint=true;
       } else if (operation === types.beginMarkedContentProps && args?.[0] === 'OC') {
         possibleHidden = true;
       }
@@ -173,7 +182,7 @@
     let interval = 0;
     const searchable = glyphChunks.join('');
     return {
-      rectangles, images, complex, possibleHidden,
+      rectangles,images:imageCount>0,imageCount,lastImageOrder,otherPaint,complex,possibleHidden,
       match(text) {
         const value = cleanGlyphs(text);
         if (!value) return null;
@@ -340,6 +349,42 @@
   function intersect(a,b) {
     return Math.max(0,Math.min(a.right,b.right)-Math.max(a.left,b.left))*
       Math.max(0,Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top));
+  }
+
+  async function rasterVisibleRuns(page,raster,runs,graphics,operatorList,pdfjs) {
+    const candidates=runs.filter(run=>!run.invisible&&run.orders?.length&&run.order>graphics.lastImageOrder);
+    if (!candidates.length) return [];
+    const {canvas,scale}=raster;
+    const backdrop=document.createElement('canvas');
+    backdrop.width=canvas.width;backdrop.height=canvas.height;
+    const paint=backdrop.getContext('2d',{alpha:false,willReadFrequently:true});
+    const current=canvas.getContext('2d');
+    const textOps=textPaintOps(pdfjs.OPS);
+    try {
+      await page.render({canvas:backdrop,canvasContext:paint,viewport:page.getViewport({scale}),
+        annotationMode:pdfjs.AnnotationMode.ENABLE,
+        operationsFilter:order=>!textOps.has(operatorList.fnArray[order])}).promise;
+      return candidates.filter(run=>{
+        const {left,top,right,bottom}=run.box;
+        const x0=limit(Math.floor(left*scale),0,canvas.width),y0=limit(Math.floor(top*scale),0,canvas.height);
+        const width=limit(Math.ceil(right*scale),0,canvas.width)-x0;
+        const height=limit(Math.ceil(bottom*scale),0,canvas.height)-y0;
+        if(width<=0||height<=0)return false;
+        const area=(right-left)*(bottom-top);
+        // An unrelated ink run in the same spot cannot verify this run's visibility.
+        if(candidates.some(other=>other!==run&&intersect(run.box,other.box)>area*0.45))return false;
+        const a=current.getImageData(x0,y0,width,height).data;
+        const b=paint.getImageData(x0,y0,width,height).data;
+        let visible=0;
+        const minimum=Math.max(2,Math.ceil(width*height*0.008));
+        for(let i=0;i<a.length;i+=4){
+          if(Math.max(Math.abs(a[i]-b[i]),Math.abs(a[i+1]-b[i+1]),Math.abs(a[i+2]-b[i+2]))>26&&++visible>=minimum)return true;
+        }
+        return false;
+      });
+    } finally {
+      backdrop.width=backdrop.height=0;
+    }
   }
 
   async function ocrPage(raster, view, worker, native = []) {
@@ -775,8 +820,10 @@
           const onlyVisibleImage=!trustedLayer&&(covered||graphics.possibleHidden);
           if (onlyVisibleImage || (!trustedLayer&&(graphics.images||graphics.complex||annotations.length))) {
             if (!worker) worker = await api.ocrEngine(progress);
-            const knownMarkers=run=>globalThis.JobEngine?.references(run.text).length||placeholder.test(run.text);
-            const seed=onlyVisibleImage?(covered?[]:runs.filter(run=>!run.invisible&&Number.isFinite(run.order)&&knownMarkers(run))):runs;
+            const composite=onlyVisibleImage&&!covered&&metadata.info?.Creator===rasterCreator&&graphics.imageCount===1&&
+              !graphics.otherPaint&&!annotations.length;
+            // The creator string limits this optimization. Every retained native run must also visibly modify the raster.
+            const seed=onlyVisibleImage?(composite?await guard(rasterVisibleRuns(page,raster,runs,graphics,operatorList,pdfjs)):[]):runs;
             const additional=await guard(ocrPage(raster,view,worker,seed));
             runs=additional.length?[...seed,...additional].sort((a,b)=>b.y-a.y||a.x-b.x):seed;
             ocrPages++;
