@@ -1,0 +1,40 @@
+name: Build and verify
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1
+        with:
+          version: '11.25.0'
+      - uses: actions/setup-dotnet@67a3573c9a986a3f9c594539f4ab511d57bb3ce9
+        with:
+          dotnet-version: '10.0.404'
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm run build
+      - run: pnpm test
+      - run: pnpm run test:pdf
+      - run: dotnet publish desktop/Veilmark.csproj -c Release -r win-x64 --self-contained true -o build/publish
+      - run: ./build/publish/Veilmark.exe --self-test
+      - shell: pwsh
+        run: |
+          ./installer/Fetch-Tools.ps1
+          ./installer/Build.ps1 -PublishDir build/publish -IconPath assets/Veilmark.ico -OutputPath outputs/Veilmark-1.0.0-x64.msi
+          ./installer/Verify-Payload.ps1 -Path outputs/Veilmark-1.0.0-x64.msi -PublishDir build/publish
+          Get-FileHash outputs/Veilmark.html, outputs/Veilmark-1.0.0-x64.msi -Algorithm SHA256 | ForEach-Object { $_.Hash.ToLowerInvariant() + '  ' + (Split-Path $_.Path -Leaf) } | Set-Content outputs/SHA256SUMS.txt -Encoding ascii
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: Veilmark-windows-x64-unsigned
+          path: |
+            outputs/Veilmark.html
+            outputs/Veilmark-1.0.0-x64.msi
+            outputs/SHA256SUMS.txt
