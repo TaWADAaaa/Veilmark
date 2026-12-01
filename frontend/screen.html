@@ -1,0 +1,75 @@
+<header class="masthead"><div class="frame masthead-inner"><div class="brand"><span class="veilmark" aria-hidden="true"></span>Veilmark</div><div class="header-tools"><span class="privacy">{{shield-check}} En tu equipo</span><button class="help-link" id="show-guide" type="button" aria-controls="format-guide">{{book-open}} Guía</button></div></div></header>
+<main class="frame">
+  <div class="intro"><h1>Prepará tu documento para traducir</h1><p>Los datos personales quedan entre corchetes. Al volver la traducción, recuperás sus valores.</p></div>
+  <div class="workspace">
+    <div class="tabs" role="tablist" aria-label="Operación">
+      <button type="button" class="tab" role="tab" id="tab-anon" aria-selected="true" aria-controls="panel-anon">{{scan-text}} Proteger original</button>
+      <button type="button" class="tab" role="tab" id="tab-restore" aria-selected="false" aria-controls="panel-restore" tabindex="-1">{{rotate-ccw}} Restaurar traducción</button>
+    </div>
+    <section class="panel" id="panel-anon" role="tabpanel" aria-labelledby="tab-anon">
+      <input type="file" class="file-input" id="anon-file" aria-label="Elegir documento original">
+      <label class="drop" id="anon-drop" for="anon-file"><span class="drop-icon">{{file-up}}</span><span class="drop-title">Arrastrá el documento original</span><span class="drop-meta">También podés pegar texto o una captura</span><span class="button drop-action" id="anon-choose">Elegir archivo</span></label>
+      <div class="file-card" id="anon-file-card" hidden>{{file-text}}<div class="file-card-copy"><p class="file-name" id="anon-file-name"></p><p class="file-meta" id="anon-file-meta"></p></div><button class="text-button file-change" id="anon-change" type="button">Cambiar</button></div>
+      <div id="anon-meter" class="meter" hidden><div class="meter-line"><strong id="anon-phase">Abriendo archivo</strong><span id="anon-percent"></span><button class="text-button" type="button" id="anon-cancel">Pausar</button></div><progress id="anon-progress" max="100" aria-label="Progreso de anonimización"></progress></div>
+      <p class="status" id="anon-status" role="status"></p>
+      <div id="anon-recovery" hidden><p class="section-note">Se puede recuperar el contenido legible en TXT para revisarlo.</p><button class="button" id="anon-recover-text" type="button">{{file-text}} Recuperar como TXT</button></div>
+      <div id="anon-result" hidden>
+        <div class="section-titlebar"><h2 class="section-heading">Listo para traducir</h2><span class="count" id="review-count"></span></div>
+        <div class="result-actions"><a class="button button-primary" id="anon-download">{{download}} <span>Descargar</span></a><button class="button" id="anon-backup" type="button">{{key-round}} Guardar respaldo</button></div>
+        <p class="section-note" id="format-note"></p>
+        <details class="disclosure" id="file-integrity" hidden><summary>Identidad del archivo</summary><p class="section-note" id="file-integrity-status"></p><code class="integrity-hash" id="file-integrity-hash"></code><div class="result-actions"><button type="button" id="verify-file" class="button">{{shield-check}} Comprobar un archivo</button><input class="file-input" id="verify-file-input" type="file" aria-label="Archivo para comprobar"></div><p class="status" id="verify-file-status" role="status"></p></details>
+        <section class="preview" id="anon-preview" hidden aria-label="Vista de texto del documento">
+          <div class="preview-toolbar"><h3>Vista de texto</h3><div class="preview-tabs" aria-label="Vista del documento"><button type="button" id="preview-protected" class="preview-tab" aria-pressed="true">Protegido</button><button type="button" id="preview-original" class="preview-tab" aria-pressed="false">Original</button></div></div>
+          <div id="anon-preview-text" class="preview-content" tabindex="0"></div><button type="button" id="anon-preview-more" class="text-button preview-more" hidden>Mostrar más texto</button>
+        </section>
+        <div class="translator-note"><div><strong>Aviso para la IA</strong><p id="ai-note"></p></div><button class="button" type="button" id="copy-prompt">{{copy}} Copiar aviso</button></div>
+        <details class="disclosure" id="review" hidden><summary>Revisar detección</summary><ul class="review-list" id="review-list"></ul>
+          <form class="action-row" id="manual-form"><label class="field"><span class="field-label">Otro dato que quieras proteger</span><input class="entry" id="manual" required placeholder="Texto exacto" autocomplete="off"></label><button class="button">Agregar</button></form><p class="status" id="review-status" role="status"></p>
+          <button class="button" id="apply" type="button" hidden>Actualizar archivo</button>
+        </details>
+      </div>
+    </section>
+    <section class="panel" id="panel-restore" role="tabpanel" aria-labelledby="tab-restore" hidden>
+      <input type="file" class="file-input" id="restore-file" aria-label="Elegir documento traducido">
+      <label class="drop" id="restore-drop" for="restore-file"><span class="drop-icon">{{file-down}}</span><span class="drop-title">Arrastrá el archivo traducido</span><span class="drop-meta">Puede volver en otro formato compatible</span><span class="button drop-action">Elegir archivo</span></label>
+      <div class="file-card" id="restore-file-card" hidden>{{file-text}}<div class="file-card-copy"><p class="file-name" id="restore-file-name"></p><p class="file-meta" id="restore-file-meta"></p></div><button class="text-button file-change" id="restore-change" type="button">Cambiar</button></div>
+      <div id="restore-meter" class="meter" hidden><div class="meter-line"><strong id="restore-phase">Leyendo traducción</strong><span id="restore-percent"></span><button class="text-button" type="button" id="restore-cancel">Pausar</button></div><progress id="restore-progress" max="100" aria-label="Progreso de restauración"></progress></div>
+      <p class="status" id="restore-status" role="status"></p>
+      <div id="restore-recovery" hidden><p class="section-note">Se puede restaurar el texto legible y descargarlo en TXT.</p><button class="button" id="restore-recover-text" type="button">{{file-text}} Recuperar como TXT</button></div>
+      <div id="restore-pick" hidden><label class="field"><span class="field-label">Trabajo original</span><select class="entry" id="job-select"><option value="">Elegí el trabajo</option></select></label></div>
+      <div id="restore-result" hidden><a class="button button-primary" id="restore-download">{{download}} <span>Descargar restaurado</span></a></div>
+      <details id="repair-panel" hidden class="disclosure"><summary id="repair-title">Completar datos pendientes</summary>
+        <div class="repair-body">
+          <p class="section-note" id="repair-help"></p>
+          <label class="field" id="repair-which-wrap"><span class="field-label">Dato pendiente</span><select class="entry" id="repair-which"></select></label>
+          <button class="button" id="repair-more" type="button" hidden>Ver más datos</button>
+          <div id="repair-editor" hidden>
+            <p class="section-note" id="repair-context"></p>
+            <label class="field"><span class="field-label">Valor que querés recuperar</span><input class="entry" id="repair-value" autocomplete="off" spellcheck="false"></label>
+            <div id="repair-location">
+              <label class="field" id="repair-search-wrap" hidden><span class="field-label">Buscar un fragmento</span><input class="entry" type="search" id="repair-search" placeholder="Palabra de la traducción o número de fragmento"></label>
+              <label class="field"><span class="field-label">Dónde va en la traducción</span><select class="entry" id="repair-block"></select></label>
+              <label class="field"><span class="field-label">Ubicá el cursor o seleccioná el texto a reemplazar</span><textarea id="repair-text" class="entry" rows="4" spellcheck="false" readonly></textarea></label>
+            </div>
+            <div class="result-actions"><button class="button button-primary" type="button" id="repair-apply">Aplicar al documento</button><button class="button" type="button" id="repair-copy">{{copy}} Copiar valor</button></div>
+          </div>
+          <button class="button" type="button" id="repair-undo" hidden>{{rotate-ccw}} Deshacer última corrección</button>
+          <p class="status" id="repair-status" role="status"></p>
+        </div>
+      </details>
+      <details id="issues" hidden class="disclosure"><summary>Ver detalles de la revisión</summary><ul id="issue-list"></ul></details>
+      <p id="restore-saved" class="section-note" role="status"></p>
+      <section class="preview restore-preview" id="restore-preview" hidden aria-label="Vista de texto restaurado"><div class="preview-toolbar"><h3>Texto restaurado</h3></div><div class="preview-content" id="restore-preview-text" tabindex="0"></div><button type="button" id="restore-preview-more" class="text-button preview-more" hidden>Mostrar más texto</button></section>
+      <details class="disclosure"><summary>Usar un respaldo privado</summary><input type="file" id="import-backup" accept=".anonymizer,.json,.zip"></details>
+    </section>
+  </div>
+  <section class="saved" id="saved" hidden><h2 class="section-heading">Trabajos guardados</h2><div id="history"></div></section>
+  <details class="guide disclosure" id="format-guide"><summary>Formatos y recuperación</summary><div>
+    <p>El trabajo queda cifrado en este navegador y perfil. Podés cerrar y volver a abrir este HTML. Guardá el respaldo privado si vas a cambiar de equipo o borrar los datos del navegador. El respaldo permite recuperar los datos originales, así que guardalo con vos.</p>
+    <p>Al restaurar, los códigos identifican cada dato aunque cambie el orden de las frases. Si el documento vuelve en otro formato compatible, se descarga en ese formato. Si se pierde el identificador del trabajo, podés elegir el original en la lista.</p>
+    <p>TXT, Markdown, LOG, CSV y TSV en UTF-8 se procesan por bloques hasta 10 GB. Cada línea de texto o registro de tabla puede ocupar hasta 4 MiB. Los PDF y contenedores Office grandes se leen por partes. La cantidad de texto, páginas complejas o imágenes que se pueden reconstruir depende del lector y de la memoria disponible. TMX admite hasta 60 MB.</p>
+    <label class="field format-search"><span class="field-label">Buscar una extensión</span><input type="search" id="format-search" class="entry" placeholder="Por ejemplo, .docx" autocomplete="off"></label>
+    <p id="format-match" class="section-note" aria-live="polite"></p><div id="format-list"></div>
+  </div></details>
+  <details class="guide disclosure" id="about-app"><summary>Acerca de Veilmark</summary><p>Autor y editor · Taboada<br>Versión 1.0.0 · Código abierto bajo licencia MIT</p><p id="desktop-status"></p></details>
+</main>
