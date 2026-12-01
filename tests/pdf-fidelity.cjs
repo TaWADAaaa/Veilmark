@@ -81,6 +81,24 @@ async function checkPdf(){
   for(const value of values)verify(!reopen.blocks.some(block=>block.includes(value)),'Private data remained on selectable layer');
   const recovered=await JobEngine.restore(reopen,job);
   verify(recovered.complete&&recovered.count===values.length,'Native recovery could not restore all references');
+  // A restored PDF intentionally lacks the work capsule. Its visible, placed values must
+  // survive a new reader pass exactly rather than being guessed again by OCR.
+  const standalone=await openNativePdf(file(recovered.blob,'restored.pdf'));
+  verify(!standalone.jobId,'A standalone restored PDF carried a work identifier');
+  for(const value of values)verify(standalone.blocks.some(block=>block.includes(value)),'Exact value lost on standalone reopen');
+  verify(!standalone.blocks.some(block=>JobEngine.references(block).length),'A restored marker was still read');
+
+  // The creator string by itself does not make an image or hidden text authoritative.
+  const incoming=await PDFDocument.create(), incomingPage=incoming.addPage(size);
+  const incomingFont=await incoming.embedFont(StandardFonts.Helvetica);
+  incomingPage.drawImage(await incoming.embedPng(scan.toDataURL('image/png')),{x:0,y:0,width:size[0],height:size[1]});
+  incomingPage.drawText('[DATO ZZ1]',{x:255,y:235,size:12,font:incomingFont,color:rgb(254/255,253/255,248/255)});
+  incomingPage.drawText('Fixture hidden layer',{x:37,y:110,size:12,font:incomingFont,opacity:0});
+  incoming.setCreator('Veilmark PDF raster layout 1');
+  const untrusted=await openNativePdf(file(await incoming.save(),'untrusted.pdf'));
+  verify(untrusted.blocks.some(block=>block.includes(values[2])),'Untrusted creator suppressed OCR of a scanned value');
+  verify(!untrusted.blocks.some(block=>block.includes('[DATO ZZ1]')||block.includes('Fixture hidden layer')),
+    'Non-printing input text was accepted as visible text');
 
   const pdfjs=await VisualFormats.pdfEngine();
   const load=async data=>pdfjs.getDocument({data,isEvalSupported:false}).promise;
