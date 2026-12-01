@@ -1,0 +1,14 @@
+node_modules/
+outputs/
+build/
+**/bin/
+**/obj/
+**/publish/
+**/.tools/
+*.pfx
+*.p12
+*.pem
+*.key
+*.anonymizer
+*.sealed
+.env
