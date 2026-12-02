@@ -137,7 +137,7 @@
   },
   {
     "path": "scripts/Test-Bootstrap.ps1",
-    "sha256": "ca269f16090aceecf9419a8eebd4f42ebe7b9a4240b0967c50e2bd7b4a3e6494"
+    "sha256": "f7feec9b88d6b87b5edbf1ec2f10f8b384414e19b15d777c4a15bc91d31198f0"
   },
   {
     "path": "scripts/Write-Bootstrap.ps1",
