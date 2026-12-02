@@ -121,3 +121,6 @@ exit (Invoke-VeilmarkInstall -Download $fetch -Install $install)
     }
     Remove-Item -LiteralPath $resolved -Recurse -Force
 }
+
+# The final scenario asserts an expected nonzero CMD exit. Report suite success to its caller.
+$global:LASTEXITCODE = 0
