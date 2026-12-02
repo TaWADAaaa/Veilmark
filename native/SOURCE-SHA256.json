@@ -21,7 +21,7 @@
   },
   {
     "path": "app/.gitkeep",
-    "sha256": "ef6df39dafefbc50b25e3f6d98e0880680b5e143113f0e201f91a6f172cf82b4"
+    "sha256": "51ebef19ac2551c4ac15bdb81e6b9aace5c2cc7a6a84695b404f214de399c0f3"
   },
   {
     "path": "app/App.xaml",
@@ -33,7 +33,7 @@
   },
   {
     "path": "app/Assets/.gitkeep",
-    "sha256": "ef6df39dafefbc50b25e3f6d98e0880680b5e143113f0e201f91a6f172cf82b4"
+    "sha256": "51ebef19ac2551c4ac15bdb81e6b9aace5c2cc7a6a84695b404f214de399c0f3"
   },
   {
     "path": "app/Assets/Veilmark.ico",
@@ -77,7 +77,7 @@
   },
   {
     "path": "installer/.gitkeep",
-    "sha256": "ef6df39dafefbc50b25e3f6d98e0880680b5e143113f0e201f91a6f172cf82b4"
+    "sha256": "51ebef19ac2551c4ac15bdb81e6b9aace5c2cc7a6a84695b404f214de399c0f3"
   },
   {
     "path": "installer/Build.ps1",
@@ -121,7 +121,7 @@
   },
   {
     "path": "scripts/.gitkeep",
-    "sha256": "ef6df39dafefbc50b25e3f6d98e0880680b5e143113f0e201f91a6f172cf82b4"
+    "sha256": "51ebef19ac2551c4ac15bdb81e6b9aace5c2cc7a6a84695b404f214de399c0f3"
   },
   {
     "path": "scripts/Build-Native.ps1",
@@ -149,7 +149,7 @@
   },
   {
     "path": "worker/.gitkeep",
-    "sha256": "ef6df39dafefbc50b25e3f6d98e0880680b5e143113f0e201f91a6f172cf82b4"
+    "sha256": "51ebef19ac2551c4ac15bdb81e6b9aace5c2cc7a6a84695b404f214de399c0f3"
   },
   {
     "path": "worker/capsule.py",
