@@ -37,6 +37,19 @@ Para desarrollar: Windows x64, PowerShell 7, .NET SDK 10.0.404 y Python con pip.
 
 Los motores se descargan de sus distribuidores y se comprueban por SHA-256. Las dependencias Python tienen versiones y hashes de ruedas fijados en `requirements.lock`. La extracción de LibreOffice sólo lee su MSI: no ejecuta sus acciones de instalación. El proceso de compilación no genera ni incorpora claves privadas de publicación.
 
+Para ejecutar las regresiones desde esta carpeta, extraé las muestras sintéticas:
+
+```powershell
+Expand-Archive ./fixtures.zip ./fixtures
+./engine/python/python.exe -I ./worker/test_worker.py
+./engine/python/python.exe -I ./worker/test_formats_native.py
+./engine/python/python.exe -I ./worker/test_formats_fidelity.py
+./engine/python/python.exe -I ./worker/test_formats_matrix.py
+./scripts/Test-Bootstrap.ps1
+```
+
+El workflow público comprueba la estructura del MSI y todos sus archivos por SHA-256. La validación ICE completa no se da por aprobada en esta entrega: la corrida local se detuvo tras superar once minutos. Las pruebas manuales de ventanas y diálogos quedaron pendientes después de detenerse la automatización con Escape.
+
 ## Licencia
 
 Esta edición combinada se distribuye bajo **GNU AGPL v3 o posterior** por su motor PyMuPDF/MuPDF. El detector procedente de Veilmark 1.x conserva su licencia MIT. La versión 1.x publicada anteriormente mantiene sus términos. Las bibliotecas conservan sus avisos originales; ver `LICENSE` y `THIRD-PARTY-NOTICES.txt`.
