@@ -1,0 +1,555 @@
+{
+  "pass": 108,
+  "testCount": 108,
+  "derivedSyntheticFixtures": [
+    "doc",
+    "dotx",
+    "potx",
+    "ppsx",
+    "ppt",
+    "xltx"
+  ],
+  "withoutCorpusFixture": [],
+  "results": [
+    {
+      "extension": "log",
+      "success": true,
+      "capsuleEmbedded": false
+    },
+    {
+      "extension": "markdown",
+      "success": true,
+      "capsuleEmbedded": false
+    },
+    {
+      "extension": "md",
+      "success": true,
+      "capsuleEmbedded": false
+    },
+    {
+      "extension": "txt",
+      "success": true,
+      "capsuleEmbedded": false
+    },
+    {
+      "extension": "bmp",
+      "success": true,
+      "capsuleEmbedded": false
+    },
+    {
+      "extension": "docx",
+      "success": true,
+      "capsuleEmbedded": true
+    },
+    {
+      "extension": "eml",
+      "success": true,
+      "capsuleEmbedded": true
+    },
+    {
+      "extension": "epub",
+      "success": true,
+      "capsuleEmbedded": true
+    },
+    {
+      "extension": "gif",
+      "success": true,
+      "capsuleEmbedded": true
+    },
+    {
+      "extension": "jfif",
+      "success": true,
+      "capsuleEmbedded": true
+    },
+    {
+      "extension": "jpeg",
+      "success": true,
+      "capsuleEmbedded": true
+    },
+    {
+      "extension": "jpg",
+      "success": true,
+      "capsuleEmbedded": true
+    },
+    {
+      "extension": "odg",
+      "success": true,
+      "capsuleEmbedded": true
+    },
+    {
+      "extension": "odp",
+      "success": true,
+      "capsuleEmbedded": true
+    },
+    {
+      "extension": "ods",
+      "success": true,
+      "capsuleEmbedded": true
+    },
+    {
+      "extension": "odt",
+      "success": true,
+      "capsuleEmbedded": true
+    },
+    {
+      "extension": "otp",
+      "success": true,
+      "capsuleEmbedded": true
+    },
+    {
+      "extension": "ots",
+      "success": true,
+      "capsuleEmbedded": true
+    },
+    {
+      "extension": "ott",
+      "success": true,
+      "capsuleEmbedded": true
+    },
+    {
+      "extension": "pdf",
+      "success": true,
+      "capsuleEmbedded": true
+    },
+    {
+      "extension": "png",
+      "success": true,
+      "capsuleEmbedded": true
+    },
+    {
+      "extension": "pptx",
+      "success": true,
+      "capsuleEmbedded": true
+    },
+    {
+      "extension": "rtf",
+      "success": true,
+      "capsuleEmbedded": true
+    },
+    {
+      "extension": "tif",
+      "success": true,
+      "capsuleEmbedded": true
+    },
+    {
+      "extension": "tiff",
+      "success": true,
+      "capsuleEmbedded": true
+    },
+    {
+      "extension": "webp",
+      "success": true,
+      "capsuleEmbedded": true
+    },
+    {
+      "extension": "xls",
+      "success": true,
+      "capsuleEmbedded": true
+    },
+    {
+      "extension": "xlsx",
+      "success": true,
+      "capsuleEmbedded": true
+    },
+    {
+      "extension": "adml",
+      "success": true,
+      "capsuleEmbedded": true
+    },
+    {
+      "extension": "adoc",
+      "success": true,
+      "capsuleEmbedded": false
+    },
+    {
+      "extension": "arb",
+      "success": true,
+      "capsuleEmbedded": false
+    },
+    {
+      "extension": "asciidoc",
+      "success": true,
+      "capsuleEmbedded": false
+    },
+    {
+      "extension": "ass",
+      "success": true,
+      "capsuleEmbedded": false
+    },
+    {
+      "extension": "atom",
+      "success": true,
+      "capsuleEmbedded": true
+    },
+    {
+      "extension": "creole",
+      "success": true,
+      "capsuleEmbedded": false
+    },
+    {
+      "extension": "csv",
+      "success": true,
+      "capsuleEmbedded": false
+    },
+    {
+      "extension": "dbk",
+      "success": true,
+      "capsuleEmbedded": true
+    },
+    {
+      "extension": "desktop",
+      "success": true,
+      "capsuleEmbedded": false
+    },
+    {
+      "extension": "dfxp",
+      "success": true,
+      "capsuleEmbedded": true
+    },
+    {
+      "extension": "dita",
+      "success": true,
+      "capsuleEmbedded": true
+    },
+    {
+      "extension": "ditamap",
+      "success": true,
+      "capsuleEmbedded": true
+    },
+    {
+      "extension": "docbook",
+      "success": true,
+      "capsuleEmbedded": true
+    },
+    {
+      "extension": "ftl",
+      "success": true,
+      "capsuleEmbedded": false
+    },
+    {
+      "extension": "gpx",
+      "success": true,
+      "capsuleEmbedded": true
+    },
+    {
+      "extension": "htm",
+      "success": true,
+      "capsuleEmbedded": true
+    },
+    {
+      "extension": "html",
+      "success": true,
+      "capsuleEmbedded": true
+    },
+    {
+      "extension": "ics",
+      "success": true,
+      "capsuleEmbedded": false
+    },
+    {
+      "extension": "ifb",
+      "success": true,
+      "capsuleEmbedded": false
+    },
+    {
+      "extension": "ini",
+      "success": true,
+      "capsuleEmbedded": false
+    },
+    {
+      "extension": "json",
+      "success": true,
+      "capsuleEmbedded": false
+    },
+    {
+      "extension": "jsonc",
+      "success": true,
+      "capsuleEmbedded": false
+    },
+    {
+      "extension": "jsonl",
+      "success": true,
+      "capsuleEmbedded": false
+    },
+    {
+      "extension": "kml",
+      "success": true,
+      "capsuleEmbedded": true
+    },
+    {
+      "extension": "lrc",
+      "success": true,
+      "capsuleEmbedded": false
+    },
+    {
+      "extension": "mqxliff",
+      "success": true,
+      "capsuleEmbedded": true
+    },
+    {
+      "extension": "musicxml",
+      "success": true,
+      "capsuleEmbedded": true
+    },
+    {
+      "extension": "mxliff",
+      "success": true,
+      "capsuleEmbedded": true
+    },
+    {
+      "extension": "ncx",
+      "success": true,
+      "capsuleEmbedded": true
+    },
+    {
+      "extension": "ndjson",
+      "success": true,
+      "capsuleEmbedded": false
+    },
+    {
+      "extension": "opf",
+      "success": true,
+      "capsuleEmbedded": true
+    },
+    {
+      "extension": "org",
+      "success": true,
+      "capsuleEmbedded": false
+    },
+    {
+      "extension": "plist",
+      "success": true,
+      "capsuleEmbedded": true
+    },
+    {
+      "extension": "po",
+      "success": true,
+      "capsuleEmbedded": false
+    },
+    {
+      "extension": "pot",
+      "success": true,
+      "capsuleEmbedded": false
+    },
+    {
+      "extension": "properties",
+      "success": true,
+      "capsuleEmbedded": false
+    },
+    {
+      "extension": "qph",
+      "success": true,
+      "capsuleEmbedded": true
+    },
+    {
+      "extension": "resw",
+      "success": true,
+      "capsuleEmbedded": true
+    },
+    {
+      "extension": "resx",
+      "success": true,
+      "capsuleEmbedded": true
+    },
+    {
+      "extension": "rss",
+      "success": true,
+      "capsuleEmbedded": true
+    },
+    {
+      "extension": "rst",
+      "success": true,
+      "capsuleEmbedded": false
+    },
+    {
+      "extension": "sami",
+      "success": true,
+      "capsuleEmbedded": true
+    },
+    {
+      "extension": "sbv",
+      "success": true,
+      "capsuleEmbedded": false
+    },
+    {
+      "extension": "sdlxliff",
+      "success": true,
+      "capsuleEmbedded": true
+    },
+    {
+      "extension": "smi",
+      "success": true,
+      "capsuleEmbedded": true
+    },
+    {
+      "extension": "srt",
+      "success": true,
+      "capsuleEmbedded": false
+    },
+    {
+      "extension": "ssa",
+      "success": true,
+      "capsuleEmbedded": false
+    },
+    {
+      "extension": "strings",
+      "success": true,
+      "capsuleEmbedded": false
+    },
+    {
+      "extension": "stringsdict",
+      "success": true,
+      "capsuleEmbedded": true
+    },
+    {
+      "extension": "sub",
+      "success": true,
+      "capsuleEmbedded": false
+    },
+    {
+      "extension": "svg",
+      "success": true,
+      "capsuleEmbedded": true
+    },
+    {
+      "extension": "tbx",
+      "success": true,
+      "capsuleEmbedded": true
+    },
+    {
+      "extension": "textile",
+      "success": true,
+      "capsuleEmbedded": false
+    },
+    {
+      "extension": "tmx",
+      "success": true,
+      "capsuleEmbedded": true
+    },
+    {
+      "extension": "ts",
+      "success": true,
+      "capsuleEmbedded": true
+    },
+    {
+      "extension": "tsv",
+      "success": true,
+      "capsuleEmbedded": false
+    },
+    {
+      "extension": "ttml",
+      "success": true,
+      "capsuleEmbedded": true
+    },
+    {
+      "extension": "txlf",
+      "success": true,
+      "capsuleEmbedded": true
+    },
+    {
+      "extension": "vcard",
+      "success": true,
+      "capsuleEmbedded": false
+    },
+    {
+      "extension": "vcf",
+      "success": true,
+      "capsuleEmbedded": false
+    },
+    {
+      "extension": "vtt",
+      "success": true,
+      "capsuleEmbedded": false
+    },
+    {
+      "extension": "webmanifest",
+      "success": true,
+      "capsuleEmbedded": false
+    },
+    {
+      "extension": "wiki",
+      "success": true,
+      "capsuleEmbedded": false
+    },
+    {
+      "extension": "wxl",
+      "success": true,
+      "capsuleEmbedded": true
+    },
+    {
+      "extension": "xhtml",
+      "success": true,
+      "capsuleEmbedded": true
+    },
+    {
+      "extension": "xlf",
+      "success": true,
+      "capsuleEmbedded": true
+    },
+    {
+      "extension": "xliff",
+      "success": true,
+      "capsuleEmbedded": true
+    },
+    {
+      "extension": "xmb",
+      "success": true,
+      "capsuleEmbedded": true
+    },
+    {
+      "extension": "xml",
+      "success": true,
+      "capsuleEmbedded": true
+    },
+    {
+      "extension": "xspf",
+      "success": true,
+      "capsuleEmbedded": true
+    },
+    {
+      "extension": "xtb",
+      "success": true,
+      "capsuleEmbedded": true
+    },
+    {
+      "extension": "yaml",
+      "success": true,
+      "capsuleEmbedded": false
+    },
+    {
+      "extension": "yml",
+      "success": true,
+      "capsuleEmbedded": false
+    },
+    {
+      "extension": "doc",
+      "success": true,
+      "capsuleEmbedded": true
+    },
+    {
+      "extension": "dotx",
+      "success": true,
+      "capsuleEmbedded": true
+    },
+    {
+      "extension": "potx",
+      "success": true,
+      "capsuleEmbedded": true
+    },
+    {
+      "extension": "ppsx",
+      "success": true,
+      "capsuleEmbedded": true
+    },
+    {
+      "extension": "ppt",
+      "success": true,
+      "capsuleEmbedded": true
+    },
+    {
+      "extension": "xltx",
+      "success": true,
+      "capsuleEmbedded": true
+    }
+  ]
+}

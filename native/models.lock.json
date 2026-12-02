@@ -1,0 +1,10 @@
+{
+  "eng": {
+    "url": "https://raw.githubusercontent.com/TaWADAaaa/Veilmark/a49d65d6c8f0cf5de5cdee1da83b8f35bbb7acf6/frontend/eng.traineddata.gz",
+    "sha256": "45b4cb346724ac1774f1c36f42f182b887bcdb28ebe63e6fff90ac41f3fcff91"
+  },
+  "spa": {
+    "url": "https://raw.githubusercontent.com/TaWADAaaa/Veilmark/a49d65d6c8f0cf5de5cdee1da83b8f35bbb7acf6/frontend/spa.traineddata.gz",
+    "sha256": "40be52f97b5d4eb7460073dc1f94cd546b27150333c0bf854ed7e7132db6bceb"
+  }
+}
