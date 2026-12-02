@@ -1,0 +1,230 @@
+[
+  {
+    "path": ".gitignore",
+    "sha256": "0ae4ff2a10eba898f3bc925fadce734ceca0480474e9d681f0269f030be93268"
+  },
+  {
+    "path": "LICENSE",
+    "sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+  },
+  {
+    "path": "PROTOCOL.md",
+    "sha256": "b49b9923a85f23217c4046b48445df0ebed1a6b84bf0c08e4d226599c02f5d0b"
+  },
+  {
+    "path": "README.md",
+    "sha256": "d4fdcac70b35496bbe0307569626e68ec65b0dde8a8efc72c598ec94b973479f"
+  },
+  {
+    "path": "THIRD-PARTY-NOTICES.txt",
+    "sha256": "7f97f8c470a2a6e5bcee03dea9e89e2c2ab16a3086286d33729fbe67c4461e99"
+  },
+  {
+    "path": "app/.gitkeep",
+    "sha256": "51ebef19ac2551c4ac15bdb81e6b9aace5c2cc7a6a84695b404f214de399c0f3"
+  },
+  {
+    "path": "app/App.xaml",
+    "sha256": "21c94e3dabbfcf49324ce5e1ee996a9e7f5d5c283ec62d50f67ecf66def7076d"
+  },
+  {
+    "path": "app/App.xaml.cs",
+    "sha256": "b5b267c5647759fc38a520c3824db618f4894524d214f04ae3b749102b096f3f"
+  },
+  {
+    "path": "app/Assets/.gitkeep",
+    "sha256": "51ebef19ac2551c4ac15bdb81e6b9aace5c2cc7a6a84695b404f214de399c0f3"
+  },
+  {
+    "path": "app/Assets/Veilmark.ico",
+    "sha256": "0d8822f28b7e21f0072c6cde1e1c71368eafc13c2723e7809b73bbab4a6d7f66"
+  },
+  {
+    "path": "app/JobStore.cs",
+    "sha256": "9d497b9329f3596d1f4097195498ad6859216d2f6eafc0987847d0808b431fcd"
+  },
+  {
+    "path": "app/MainWindow.xaml",
+    "sha256": "6cf770ea5bba0a2c63e0c0ed722aa6e912ac93bea683fb0ac540713a5c35a4b4"
+  },
+  {
+    "path": "app/MainWindow.xaml.cs",
+    "sha256": "d53fc704cdf497c022df56ed79a551487800f0948fec864b9755470a8ace3826"
+  },
+  {
+    "path": "app/NativeChecks.cs",
+    "sha256": "8314cfed0d3e93c8110343a705cad5c9b4b3dd4b3c34b0c23114e2a9eb4c2bda"
+  },
+  {
+    "path": "app/NativeController.cs",
+    "sha256": "0ee79dfe015b23eb4414fd1d94b7e03cbac1f2430f9c673030a55a497afa12de"
+  },
+  {
+    "path": "app/Veilmark.csproj",
+    "sha256": "a449447e39f5e67731c536c9a7680df03c6c6d4ee01a1a67bdf4e9011d949bdd"
+  },
+  {
+    "path": "app/WorkerClient.cs",
+    "sha256": "220b4540a4c4b8b0c04406319671216d4982421bfe9d667a48c57d2f940cb015"
+  },
+  {
+    "path": "fixtures.zip",
+    "sha256": "13b745e41a2d75cda3a96574fe764bed32137e480ddc7a0a32aacb445a424835"
+  },
+  {
+    "path": "installer/.gitignore",
+    "sha256": "9185a265460d6ec2b01a70492ae48d3e1737bd98ec1ae8892ee92301c749404a"
+  },
+  {
+    "path": "installer/.gitkeep",
+    "sha256": "51ebef19ac2551c4ac15bdb81e6b9aace5c2cc7a6a84695b404f214de399c0f3"
+  },
+  {
+    "path": "installer/Build.ps1",
+    "sha256": "b89c4ebf43b2d3a34f17b41eaeb70d3499b20805de079e1840726a232507b004"
+  },
+  {
+    "path": "installer/Fetch-Tools.ps1",
+    "sha256": "09416c6fd8d0cb1b644af4f2899748c232e5931018a25b7acf57886ec33f5cd5"
+  },
+  {
+    "path": "installer/Inspect.ps1",
+    "sha256": "08b6f49db1cf1cfa1790d5e58e15f954a4875bf03c87d2e7a122f1bdc891a715"
+  },
+  {
+    "path": "installer/Payload.ps1",
+    "sha256": "e13a46a2ab52ea20c5a01611a3ccc4e7e3202f6c085976fed4a7e97f63613d2e"
+  },
+  {
+    "path": "installer/SOURCES.md",
+    "sha256": "cfdc9ddcd79e1d9cbd3aff7c5480b6773af29d12adeccea1041d7190314217ae"
+  },
+  {
+    "path": "installer/Veilmark.wxs",
+    "sha256": "9ec0007a3f07eb4a22a868001b3ec94de3f12446399a23996b9fab1a85c81466"
+  },
+  {
+    "path": "installer/Verify-Payload.ps1",
+    "sha256": "4831dea56f4d6e6838deb172c169ac92de946a1986a7a4876a1150ce9d77c6e8"
+  },
+  {
+    "path": "models.lock.json",
+    "sha256": "008c2ea13f8673d5c8bad7ab15775df36ab5ae4f6c1afae21544c51f7aa6d2ea"
+  },
+  {
+    "path": "native-format-matrix.json",
+    "sha256": "bb18e682f13c53d44d6be3c0938948053b73902e3c99d8479a1104fb0683216d"
+  },
+  {
+    "path": "requirements.lock",
+    "sha256": "ba71af2cada58933043c9cb12565f52d5a2d03a0fc34860696a647bc739dbd2a"
+  },
+  {
+    "path": "scripts/.gitkeep",
+    "sha256": "51ebef19ac2551c4ac15bdb81e6b9aace5c2cc7a6a84695b404f214de399c0f3"
+  },
+  {
+    "path": "scripts/Build-Native.ps1",
+    "sha256": "8e69f4ca74b667ae75fe1a4113e4341f2e12b1226b603e07ac4808c4baa76e79"
+  },
+  {
+    "path": "scripts/Fetch-Engines.ps1",
+    "sha256": "a1ca5ca45069767aa024dffe18e2887744b77826fbead3b886d3207971d40497"
+  },
+  {
+    "path": "scripts/Sign-Release.ps1",
+    "sha256": "e6edbf12f0e23fe458e29a4b5f8b60ab84d1e2f7e528b849a645f4e4ff77d049"
+  },
+  {
+    "path": "scripts/Test-Bootstrap.ps1",
+    "sha256": "f7feec9b88d6b87b5edbf1ec2f10f8b384414e19b15d777c4a15bc91d31198f0"
+  },
+  {
+    "path": "scripts/Write-Bootstrap.ps1",
+    "sha256": "37cde09fe00cb4612aeaaf4f6e4723335d1076435f89dbb5d9b9250464ea0b20"
+  },
+  {
+    "path": "scripts/reconstruct-libreoffice.py",
+    "sha256": "d585ecb9aa69d717fb74094994877a06ad220786f2968585baefd2f16a380032"
+  },
+  {
+    "path": "worker/.gitkeep",
+    "sha256": "51ebef19ac2551c4ac15bdb81e6b9aace5c2cc7a6a84695b404f214de399c0f3"
+  },
+  {
+    "path": "worker/capsule.py",
+    "sha256": "2ca4777c2053c9d27ec682b89ecc11191dc3f5ccf5bb9dd320b7569adcdde440"
+  },
+  {
+    "path": "worker/format_base.py",
+    "sha256": "2e3db01b4d03b232f42f4939756e8a16002309abf3c8a74e5d76dd146f5db67b"
+  },
+  {
+    "path": "worker/format_book.py",
+    "sha256": "0fe4c642a3b053c5372f7bdbd3c711a87c268906ca93902b47442f16bd2ee0e8"
+  },
+  {
+    "path": "worker/format_image.py",
+    "sha256": "a2e78ee19a2570f74038c426b2df6dc2105fc5180638c3e4664a68790230c779"
+  },
+  {
+    "path": "worker/format_legacy.py",
+    "sha256": "64326d5c30037d57f89a227d3e0b1a19efd6be0fd794fab7953eb7f16070875d"
+  },
+  {
+    "path": "worker/format_mail.py",
+    "sha256": "304fffa62d887553153fc771a6a1e8fcb5cca36522821d41c471ea666ecc5fc0"
+  },
+  {
+    "path": "worker/format_office.py",
+    "sha256": "b5be0c5eef9cfdde98f91fdcaa3cf1362a703d6e23a943f2e4e779f2eb74ebbb"
+  },
+  {
+    "path": "worker/format_pdf.py",
+    "sha256": "e2906008030f6b1f13640b26456a02c077107a0cc4fccb9cf64d75a6deb5abea"
+  },
+  {
+    "path": "worker/format_text.py",
+    "sha256": "43beaf67b63a7f9f1c5c1cface975512bca51b73353f0fbc571b92340a06f27e"
+  },
+  {
+    "path": "worker/formats.py",
+    "sha256": "604f7e8c2da6b424bee8efe78c50106ecb8ea6487d2cd5ce6e3403875447b917"
+  },
+  {
+    "path": "worker/ole_capsule.py",
+    "sha256": "f92a34c847cbbdc4e65892d234d1b9a733d1a1ad6fe022f6942549e2fcc64e68"
+  },
+  {
+    "path": "worker/pii-detect.js",
+    "sha256": "ea9d0426c7a1f5c24b010e7036ffacf9ca38248f03f5f3f8efdbb0356af2787e"
+  },
+  {
+    "path": "worker/pii-server.cjs",
+    "sha256": "698a4c02d6d098b676664ad75038277eca47766c2651ce6fc90573868bd1c109"
+  },
+  {
+    "path": "worker/privacy.py",
+    "sha256": "2bf2ef7e7fd03aaa69fa88df2e0af9a400cf82a90b28ad4a713aa3623668a5cc"
+  },
+  {
+    "path": "worker/test_formats_fidelity.py",
+    "sha256": "ad647b489e2e34e234e8edc9b933cf742ef44d04cc120ec89ce80ba620243de9"
+  },
+  {
+    "path": "worker/test_formats_matrix.py",
+    "sha256": "3cd9098a3f4ed5d1156b6a15895e011b6f572ee7723a1245595c0f8a124339aa"
+  },
+  {
+    "path": "worker/test_formats_native.py",
+    "sha256": "a73656c8570e6335ac60560df225a278cb7723f3550724690f656a7da459c3a4"
+  },
+  {
+    "path": "worker/test_worker.py",
+    "sha256": "495e64c99e49b1b3a525288c605564ecdae3892fd7691549ed2e4108c8749048"
+  },
+  {
+    "path": "worker/worker.py",
+    "sha256": "2123e55cc555a6cb0cbbbce54fb08bb365deb3deb60514f4a2377c0cc92af135"
+  }
+]

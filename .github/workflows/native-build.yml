@@ -1,0 +1,121 @@
+name: Native Windows build
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'native/**'
+      - 'app/**'
+      - 'installer/**'
+      - 'scripts/**'
+      - 'worker/**'
+      - 'fixtures.zip'
+      - 'models.lock.json'
+      - 'requirements.lock'
+      - '.github/workflows/native-build.yml'
+  pull_request:
+    paths:
+      - 'native/**'
+      - 'app/**'
+      - 'installer/**'
+      - 'scripts/**'
+      - 'worker/**'
+      - 'fixtures.zip'
+      - 'models.lock.json'
+      - 'requirements.lock'
+      - '.github/workflows/native-build.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  native:
+    runs-on: windows-latest
+    timeout-minutes: 90
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73
+        with:
+          dotnet-version: '10.0.404'
+
+      - name: Find native sources
+        id: source
+        run: |
+          $root = Join-Path $env:GITHUB_WORKSPACE 'native'
+          if (!(Test-Path -LiteralPath (Join-Path $root 'app/Veilmark.csproj'))) {
+            $root = $env:GITHUB_WORKSPACE
+          }
+          if (!(Test-Path -LiteralPath (Join-Path $root 'app/Veilmark.csproj') -PathType Leaf)) {
+            throw 'Native WPF sources were not found.'
+          }
+          "root=$root" | Add-Content -LiteralPath $env:GITHUB_OUTPUT -Encoding utf8
+
+      - name: Fetch and verify pinned engines
+        working-directory: ${{ steps.source.outputs.root }}
+        run: |
+          python -m pip --version
+          if ($LASTEXITCODE) { throw 'Python pip is unavailable.' }
+          ./scripts/Fetch-Engines.ps1 -BuildPython python
+
+      - name: Extract synthetic document fixtures
+        working-directory: ${{ steps.source.outputs.root }}
+        run: |
+          Expand-Archive -LiteralPath ./fixtures.zip -DestinationPath ./fixtures
+          if (!(Test-Path -LiteralPath ./fixtures/nativo-docx-01.docx -PathType Leaf)) {
+            throw 'The synthetic fixtures archive was incomplete.'
+          }
+
+      - name: Run format, worker and bootstrap checks
+        working-directory: ${{ steps.source.outputs.root }}
+        run: |
+          $python = (Resolve-Path ./engine/python/python.exe).Path
+          & $python -I ./worker/test_worker.py -v
+          if ($LASTEXITCODE) { throw 'Native worker tests failed.' }
+          foreach ($suite in @('test_formats_native.py', 'test_formats_fidelity.py', 'test_formats_matrix.py')) {
+            & $python -I (Join-Path ./worker $suite)
+            if ($LASTEXITCODE) { throw "Native format tests failed: $suite" }
+          }
+          ./scripts/Test-Bootstrap.ps1 | Format-Table -AutoSize
+
+      - name: Publish self-contained WPF application
+        working-directory: ${{ steps.source.outputs.root }}
+        run: ./scripts/Build-Native.ps1 -StageOnly
+
+      - name: Run native application checks
+        working-directory: ${{ steps.source.outputs.root }}
+        run: |
+          $exe = (Resolve-Path ./build/publish/Veilmark.exe).Path
+          $results = New-Item -ItemType Directory -Force ./build/ci
+          Copy-Item -LiteralPath ./native-format-matrix.json -Destination $results.FullName
+          foreach ($mode in @('self-test', 'smoke')) {
+            $report = Join-Path $results.FullName ($mode + '.json')
+            $process = Start-Process -FilePath $exe -ArgumentList @("--$mode", ('"' + $report + '"')) -Wait -PassThru -WindowStyle Hidden
+            if (Test-Path -LiteralPath $report) { Get-Content -LiteralPath $report }
+            if ($process.ExitCode -ne 0 -or !(Test-Path -LiteralPath $report)) { throw "Native application check failed: $mode" }
+          }
+
+      - name: Build Windows Installer package
+        working-directory: ${{ steps.source.outputs.root }}
+        run: |
+          $msi = Join-Path (Resolve-Path ./build/ci).Path 'Veilmark-2.0.0-x64.msi'
+          # ICE is skipped here. The next step validates MSI tables and every staged file.
+          ./installer/Build.ps1 -PublishDir ./build/publish -OutputPath $msi -SkipIce
+
+      - name: Verify MSI structure and payload hashes
+        working-directory: ${{ steps.source.outputs.root }}
+        run: |
+          $report = ./installer/Verify-Payload.ps1 -Path ./build/ci/Veilmark-2.0.0-x64.msi -PublishDir ./build/publish
+          $report | ConvertTo-Json -Depth 6 | Set-Content -LiteralPath ./build/ci/msi-verification.json -Encoding utf8NoBOM
+          $report.Package | Format-List
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: Veilmark-native-x64
+          path: ${{ steps.source.outputs.root }}/build/ci/
+          if-no-files-found: error
+          compression-level: 0

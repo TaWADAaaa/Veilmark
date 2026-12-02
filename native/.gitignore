@@ -1,0 +1,17 @@
+/engine/
+/downloads/
+/build/
+/app/bin/
+/app/obj/
+/app/.qa-build/
+**/__pycache__/
+*.pyc
+*.pfx
+*.p12
+*.key
+*.dpapi
+*.veilmark-private
+**/verify/
+**/artifacts/
+/fixtures/
+/native-format-matrix.generated.json
